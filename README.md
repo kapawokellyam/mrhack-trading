@@ -12,7 +12,7 @@ Adresse : https://kapawokellyam.github.io/mrhack-trading/
 
 ## Modifier les liens
 
-En bas de `index.html`, l'objet `C` regroupe le nom de la marque, le lien partenaire XM, le canal Telegram, la chaîne WhatsApp et le contact Telegram. Le bloc du bonus disparaît tout seul après le 4 janvier 2027.
+En bas de `index.html`, l'objet `C` regroupe le nom de la marque, le lien partenaire XM, le canal Telegram, la chaîne WhatsApp, le contact Telegram et `numeroWhatsApp` (ton numéro au format international sans le +, utilisé par le bouton « Envoyer sur WhatsApp »). Si tu changes de numéro, change-le aussi dans le lien `https://wa.me/…` du bouton. Le bloc du bonus disparaît tout seul après le 4 janvier 2027.
 
 ## Mise en ligne
 

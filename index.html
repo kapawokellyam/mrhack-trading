@@ -160,9 +160,9 @@ summary:hover{color:var(--acc2)}
 <header class="band blk nav" style="padding-block:6px">
   <div class="in">
     <a class="logo" href="#top" data-f="brand">Mr Hack | Trading</a>
-    <a class="lk" data-f="community" href="https://t.me/FX_TRADING_ACADEMY100">Telegram</a>
-    <a class="lk" data-f="whatsapp" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40">WhatsApp</a>
-    <a class="btn main sm" data-f="aff" href="https://affs.click/r56lc">Ouvrir un compte</a>
+    <a class="lk" data-f="community" href="https://t.me/FX_TRADING_ACADEMY100" target="_blank" rel="noopener">Telegram</a>
+    <a class="lk" data-f="whatsapp" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn main sm" data-f="aff" href="https://affs.click/r56lc" target="_blank" rel="sponsored noopener">Ouvrir un compte</a>
   </div>
 </header>
 
@@ -172,7 +172,7 @@ summary:hover{color:var(--acc2)}
     <h1>Ouvre ton compte XM.<br>Rejoins la communauté.</h1>
     <p class="sub">Formations, suivi, analyses et groupes privés avec <span data-f="brand">Mr Hack | Trading</span>.</p>
     <div class="ctas">
-      <a class="btn main" data-f="aff" href="https://affs.click/r56lc">Ouvrir mon compte XM</a>
+      <a class="btn main" data-f="aff" href="https://affs.click/r56lc" target="_blank" rel="sponsored noopener">Ouvrir mon compte XM</a>
       <a class="btn" href="#etapes">Voir les étapes</a>
     </div>
     <p class="disc">Mr Hack | Trading est partenaire de XM et reçoit une commission sur les comptes ouverts depuis cette page, sans aucun frais pour toi.</p>
@@ -197,7 +197,7 @@ summary:hover{color:var(--acc2)}
     <h2>Bonus de bienvenue jusqu'à 500 $</h2>
     <p>Offre de fin d'année XM pour les nouveaux inscrits : ton premier dépôt est doublé en bonus de trading, jusqu'à 500 $.</p>
     <div class="ctas">
-      <a class="btn light" data-f="aff" href="https://affs.click/r56lc">J'en profite</a>
+      <a class="btn light" data-f="aff" href="https://affs.click/r56lc" target="_blank" rel="sponsored noopener">J'en profite</a>
     </div>
     <p class="cond">Le bonus est un crédit de trading, pas de l'argent retirable : il se convertit en fonds retirables selon ton volume de trading. Réservé aux nouveaux clients, hors comptes régis par l'Union européenne. Conditions complètes sur le site de XM.</p>
   </div>
@@ -262,7 +262,7 @@ summary:hover{color:var(--acc2)}
       <li><span class="n">4</span><h3>Envoie-moi ton ID de compte</h3><p>Remplis le formulaire plus bas et envoie-moi le message sur Telegram pour recevoir ton accès aux groupes privés.</p></li>
     </ol>
     <div class="ctas">
-      <a class="btn main" data-f="aff" href="https://affs.click/r56lc">Commencer l'inscription</a>
+      <a class="btn main" data-f="aff" href="https://affs.click/r56lc" target="_blank" rel="sponsored noopener">Commencer l'inscription</a>
     </div>
   </div>
 </section>
@@ -285,8 +285,9 @@ summary:hover{color:var(--acc2)}
         <label for="msg">Ton message</label>
         <textarea id="msg" readonly></textarea>
         <div class="ctas">
+          <a class="btn sm main" id="wa" href="https://wa.me/237696522667" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+          <a class="btn sm main" id="tg" data-f="contact" href="https://t.me/Fx_academy3" target="_blank" rel="noopener">Envoyer à @Fx_academy3</a>
           <button class="btn sm" type="button" id="copy">Copier</button>
-          <a class="btn sm main" data-f="contact" href="https://t.me/Fx_academy3">Envoyer à @Fx_academy3</a>
         </div>
         <p id="ok" aria-live="polite"></p>
       </div>
@@ -314,8 +315,8 @@ summary:hover{color:var(--acc2)}
     <h2>Suis la communauté gratuite.</h2>
     <p class="sub">Astuces, annonces économiques et sentiment du marché, chaque jour.</p>
     <div class="ctas">
-      <a class="btn light" data-f="community" href="https://t.me/FX_TRADING_ACADEMY100">Canal Telegram</a>
-      <a class="btn" data-f="whatsapp" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40">Chaîne WhatsApp</a>
+      <a class="btn light" data-f="community" href="https://t.me/FX_TRADING_ACADEMY100" target="_blank" rel="noopener">Canal Telegram</a>
+      <a class="btn" data-f="whatsapp" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40" target="_blank" rel="noopener">Chaîne WhatsApp</a>
     </div>
     <div class="legal">
       <p><span data-f="brand">Mr Hack | Trading</span> est une communauté d'apprentissage indépendante. Je ne suis pas un conseiller en investissement et je ne représente pas XM : je suis rémunéré en tant que partenaire. Le trading comporte un risque élevé de perte en capital.</p>
@@ -332,7 +333,8 @@ const C = {
   aff: "https://affs.click/r56lc",
   community: "https://t.me/FX_TRADING_ACADEMY100",
   whatsapp: "https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40",
-  contact: "https://t.me/Fx_academy3"
+  contact: "https://t.me/Fx_academy3",
+  numeroWhatsApp: "237696522667"
 };
 
 for (const el of document.querySelectorAll("[data-f]")) {
@@ -471,13 +473,26 @@ f.addEventListener("submit", e => {
   const nom = document.getElementById("nom").value.trim() || "—";
   const acc = document.getElementById("acc").value.trim() || "—";
   msg.value = `Salut ! Je m'appelle ${nom}. J'ai ouvert mon compte ${C.broker}. Mon ID de compte : ${acc}. Je voudrais rejoindre le groupe privé.`;
+  document.getElementById("wa").href = `https://wa.me/${C.numeroWhatsApp}?text=${encodeURIComponent(msg.value)}`;
   out.style.display = "block";
   ok.textContent = "";
 });
-document.getElementById("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(msg.value); ok.textContent = "Message copié. Colle-le dans Telegram ou WhatsApp."; }
-  catch { msg.select(); ok.textContent = "Sélectionne le texte et copie-le manuellement."; }
-});
+// Copie le message. La copie part tout de suite, avant que Telegram s'ouvre dans un autre onglet.
+function copier() {
+  msg.select();
+  msg.setSelectionRange(0, msg.value.length);
+  let fait = false;
+  try { fait = document.execCommand("copy"); } catch {}
+  if (fait) return Promise.resolve(true);
+  if (!navigator.clipboard) return Promise.resolve(false);
+  return navigator.clipboard.writeText(msg.value).then(() => true, () => false);
+}
+document.getElementById("copy").addEventListener("click", () => copier().then(fait => {
+  ok.textContent = fait ? "Message copié. Colle-le dans Telegram ou WhatsApp." : "Sélectionne le texte et copie-le manuellement.";
+}));
+document.getElementById("tg").addEventListener("click", () => copier().then(fait => {
+  ok.textContent = fait ? "Message copié. Dans Telegram, colle-le dans la conversation et envoie." : "Copie le message ci-dessus, puis colle-le dans Telegram.";
+}));
 }
 </script>
 
