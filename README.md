@@ -5,7 +5,7 @@ Site de la communauté Mr Hack | Trading. Pour l'instant, il a deux pages :
 - **l'accueil** (`/`) présente la communauté et mène vers chaque partie du site. Analyses, calendrier économique et formations seront ajoutés au fur et à mesure ;
 - **l'inscription XM** (`/inscription-xm/`) : ouvrir un compte XM, bonus de bienvenue, graphique de prix en direct (TradingView), leçon liquidité, sweep et FVG, étapes d'inscription, formulaire pour envoyer son ID de compte et FAQ.
 
-Adresse provisoire : https://kapawokellyam.github.io/mrhack-trading/ (en attendant le nom de domaine).
+Adresse : https://mrhacktrading.com/ (hébergé sur Cloudflare Pages, mis à jour à chaque modification poussée sur `main`).
 
 ## Fichiers
 
