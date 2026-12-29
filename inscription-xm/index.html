@@ -154,6 +154,19 @@ summary{transition:color .2s}
 summary:hover{color:var(--acc2)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover,.tile:hover,.steps li:hover{transform:none!important}}
+
+/* Lueur rouge dans les fonds noirs */
+.blk{position:relative;isolation:isolate}
+.blk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 620px at 50% 40%,rgba(217,43,26,.32),transparent 70%)}
+.hero::before{background:radial-gradient(1000px 560px at 50% 230px,rgba(217,43,26,.42),transparent 70%),radial-gradient(520px 380px at 88% 120px,rgba(255,120,60,.16),transparent 70%),radial-gradient(480px 360px at 8% 420px,rgba(217,43,26,.14),transparent 70%);animation:lueur 9s ease-in-out infinite alternate}
+@keyframes lueur{from{opacity:.75}to{opacity:1}}
+footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,43,26,.4),transparent 70%)}
+.nav{position:sticky;background:rgba(0,0,0,.92);border-bottom:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.nav::before{display:none}
+.live{box-shadow:0 40px 140px -30px rgba(217,43,26,.45)}
+.blk .steps li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+@media(hover:hover){.blk .steps li:hover{background:rgba(255,255,255,.11)}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
 </style>
 </head>
 <body>
