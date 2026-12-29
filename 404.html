@@ -6,6 +6,13 @@
 <title>Page introuvable | Mr Hack | Trading</title>
 <meta name="description" content="Mr Hack | Trading : formations, suivi, analyses et groupes privés pour apprendre à trader le forex, l'or et le Bitcoin avec méthode.">
 <meta name="theme-color" content="#000000">
+<script>
+// Anciens liens github.io : on renvoie vers mrhacktrading.com, seulement si le domaine répond
+if (location.hostname === "kapawokellyam.github.io") {
+  const cible = "https://mrhacktrading.com" + location.pathname.replace(/^\/mrhack-trading/, "") + location.search + location.hash;
+  fetch("https://mrhacktrading.com/favicon.svg", { mode: "no-cors", cache: "no-store" }).then(() => location.replace(cible), () => {});
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrhacktrading.com/">
 <meta name="robots" content="noindex">
