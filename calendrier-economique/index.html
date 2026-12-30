@@ -183,24 +183,29 @@ footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
 
 /* Calendrier */
-#cal{height:clamp(600px,82vh,920px);display:grid;place-items:center;color:#8e8e93;font-size:15px;text-align:center;padding:0}
+#cal{height:clamp(780px,112vh,1320px);display:grid;place-items:center;color:#8e8e93;font-size:15px;text-align:center;padding:0}
 #cal>.tradingview-widget-container__widget{width:100%;height:100%}
 #cal p{max-width:none;padding:0 20px}
 #cal a{color:#fff}
 .hero .live{margin-top:clamp(32px,4vw,56px)}
 .hero .cap{margin:16px auto 0;text-align:center}
-.nav .lk[aria-current]{color:#fff;font-weight:600}
 .alerte{background:var(--pan)}
 .alerte .tile{max-width:860px;margin:48px auto 0;text-align:left}
+
+/* Menu des pages, en bas */
+.plan{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin:40px auto 0}
+.plan a{display:inline-flex;align-items:center;min-height:44px;color:#e5e5ea;text-decoration:none;font-weight:600;font-size:15px}
+.plan a:hover{color:#fff;text-decoration:underline}
+.nav .lk[aria-current]{color:#fff;font-weight:600}
 </style>
 </head>
 <body>
 <header class="band blk nav" style="padding-block:6px">
   <div class="in">
     <a class="logo" href="../">Mr Hack | Trading</a>
-    <a class="lk" href="./" aria-current="page">Calendrier</a>
-    <a class="lk" href="https://t.me/FX_TRADING_ACADEMY100" target="_blank" rel="noopener">Telegram</a>
-    <a class="lk" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="lk" href="../formations/">Formations</a>
+    <a class="lk" href="../analyses/">Analyses</a>
+    <a class="lk" href="../calendrier-economique/" aria-current="page">Calendrier</a>
     <a class="btn main sm" href="../inscription-xm/">Ouvrir un compte</a>
   </div>
 </header>
@@ -284,6 +289,7 @@ footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,
       <a class="btn light" href="https://t.me/FX_TRADING_ACADEMY100" target="_blank" rel="noopener">Canal Telegram</a>
       <a class="btn" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40" target="_blank" rel="noopener">Chaîne WhatsApp</a>
     </div>
+    <nav class="plan" aria-label="Pages du site"><a href="../">Accueil</a><a href="../formations/">Formations</a><a href="../analyses/">Analyses</a><a href="../calendrier-economique/">Calendrier économique</a><a href="../inscription-xm/">Inscription XM</a></nav>
     <div class="legal">
       <p>Mr Hack | Trading est une communauté d'apprentissage indépendante. Je ne suis pas un conseiller en investissement et je ne représente pas XM : je suis rémunéré en tant que partenaire. Le trading comporte un risque élevé de perte en capital.</p>
     </div>
@@ -299,7 +305,7 @@ function calendrier(importance) {
   const sc = document.createElement("script");
   sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-events.js";
   sc.async = true;
-  sc.textContent = JSON.stringify({colorTheme: "dark", isTransparent: true, width: "100%", height: "100%", locale: "fr",
+  sc.textContent = JSON.stringify({colorTheme: "dark", isTransparent: false, width: "100%", height: "100%", locale: "fr",
     importanceFilter: importance, countryFilter: "us,eu,gb,jp,ch,ca,au,nz"});
   sc.onerror = () => { box.innerHTML = '<p>Le calendrier ne charge pas. <a href="https://fr.tradingview.com/economic-calendar/" target="_blank" rel="noopener">Ouvrir le calendrier sur TradingView</a></p>'; };
   box.append(sc);

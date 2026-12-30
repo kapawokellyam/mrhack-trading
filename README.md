@@ -2,7 +2,9 @@
 
 Site de la communauté Mr Hack | Trading. Pour l'instant, il a deux pages :
 
-- **l'accueil** (`/`) présente la communauté, montre les prix en direct (or, EUR/USD, Bitcoin, widget TradingView comme sur la page XM) et mène vers chaque partie du site. Analyses et formations seront ajoutées au fur et à mesure ;
+- **l'accueil** (`/`) présente la communauté, montre les prix en direct (or, EUR/USD, Bitcoin, widget TradingView comme sur la page XM) et mène vers chaque partie du site. Chaque page a le même menu en haut, et les liens vers toutes les pages en bas ;
+- **les formations** (`/formations/`) : le programme en cinq étapes (bases, price action, SMC, gestion du risque, fondamental) et comment y accéder ;
+- **les analyses** (`/analyses/`) : les indicateurs techniques en direct (widget TradingView) pour l'or, l'EUR/USD, le Bitcoin et le pétrole, le programme des analyses du canal et comment les lire ;
 - **le calendrier économique** (`/calendrier-economique/`) : le widget gratuit de TradingView, en français, à l'heure du visiteur, filtrable par impact (fort, moyen et fort, toutes), puis comment le lire et les rendez-vous à connaître ;
 - **l'inscription XM** (`/inscription-xm/`) : ouvrir un compte XM, bonus de bienvenue, graphique de prix en direct (TradingView), leçon liquidité, sweep et FVG, étapes d'inscription, formulaire pour envoyer son ID de compte et FAQ.
 

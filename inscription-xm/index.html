@@ -174,6 +174,21 @@ footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,
 .blk .steps li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
 @media(hover:hover){.blk .steps li:hover{background:rgba(255,255,255,.11)}}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+
+/* Menu des pages, en bas */
+.plan{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin:40px auto 0}
+.plan a{display:inline-flex;align-items:center;min-height:44px;color:#e5e5ea;text-decoration:none;font-weight:600;font-size:15px}
+.plan a:hover{color:#fff;text-decoration:underline}
+.nav .lk[aria-current]{color:#fff;font-weight:600}
+
+/* Graphique 2 fois plus haut. Il ne prend le doigt ou la molette qu'après un toucher : sinon la page défile */
+#tv{height:clamp(960px,156vh,1640px);position:relative}
+.garde{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:flex-start;padding:64px 12px 0;margin:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.garde span{font:600 14px/1.25 Inter,system-ui,sans-serif;color:#fff;background:rgba(12,13,16,.88);border:1px solid #48484a;border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.garde:focus-visible span{outline:3px solid #ff5c4a;outline-offset:2px}
+#tv.actif .garde{display:none}
+.fini{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.fini[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -181,9 +196,9 @@ footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,
 <header class="band blk nav" style="padding-block:6px">
   <div class="in">
     <a class="logo" href="../" data-f="brand">Mr Hack | Trading</a>
+    <a class="lk" href="../formations/">Formations</a>
+    <a class="lk" href="../analyses/">Analyses</a>
     <a class="lk" href="../calendrier-economique/">Calendrier</a>
-    <a class="lk" data-f="community" href="https://t.me/FX_TRADING_ACADEMY100" target="_blank" rel="noopener">Telegram</a>
-    <a class="lk" data-f="whatsapp" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40" target="_blank" rel="noopener">WhatsApp</a>
     <a class="btn main sm" data-f="aff" href="https://affs.click/r56lc" target="_blank" rel="sponsored noopener">Ouvrir un compte</a>
   </div>
 </header>
@@ -340,6 +355,7 @@ footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,
       <a class="btn light" data-f="community" href="https://t.me/FX_TRADING_ACADEMY100" target="_blank" rel="noopener">Canal Telegram</a>
       <a class="btn" data-f="whatsapp" href="https://whatsapp.com/channel/0029Vb7bCpi7YSd8TOydiU40" target="_blank" rel="noopener">Chaîne WhatsApp</a>
     </div>
+    <nav class="plan" aria-label="Pages du site"><a href="../">Accueil</a><a href="../formations/">Formations</a><a href="../analyses/">Analyses</a><a href="../calendrier-economique/">Calendrier économique</a><a href="../inscription-xm/">Inscription XM</a></nav>
     <div class="legal">
       <p><span data-f="brand">Mr Hack | Trading</span> est une communauté d'apprentissage indépendante. Je ne suis pas un conseiller en investissement et je ne représente pas XM : je suis rémunéré en tant que partenaire. Le trading comporte un risque élevé de perte en capital.</p>
     </div>
@@ -465,6 +481,20 @@ ro.observe(svg);
 
 // Fenêtre de prix en direct (widget gratuit TradingView)
 const tvBox = document.getElementById("tv"), tabs = document.querySelectorAll(".tab");
+
+// Tant qu'on n'a pas touché le graphique, le doigt et la molette font défiler la page
+const garde = document.createElement("button");
+garde.type = "button"; garde.className = "garde";
+garde.innerHTML = `<span>${matchMedia("(hover: hover)").matches ? "Clique" : "Touche"} pour manipuler le graphique</span>`;
+// Le graphique est plus haut que l'écran : un bouton flottant permet d'en sortir
+const fini = document.createElement("button");
+fini.type = "button"; fini.className = "btn light sm fini"; fini.textContent = "Terminé : faire défiler la page"; fini.hidden = true;
+document.body.append(fini);
+const actif = oui => { tvBox.classList.toggle("actif", oui); fini.hidden = !oui; };
+garde.addEventListener("click", () => actif(true));
+fini.addEventListener("click", () => actif(false));
+new IntersectionObserver(([e]) => { if (e.intersectionRatio < .2) actif(false); }, {threshold: [0, .2]}).observe(tvBox);
+document.addEventListener("pointerdown", e => { if (!tvBox.contains(e.target) && e.target !== fini) actif(false); });
 function direct(sym) {
   tvBox.textContent = "";
   const w = document.createElement("div"); w.className = "tradingview-widget-container__widget"; tvBox.append(w);
@@ -473,7 +503,7 @@ function direct(sym) {
   sc.async = true;
   sc.textContent = JSON.stringify({autosize: true, symbol: sym, interval: "15", timezone: "Africa/Lagos", theme: "dark", style: "1", locale: "fr", backgroundColor: "#0c0d10", gridColor: "rgba(255,255,255,0.06)", hide_side_toolbar: innerWidth < 900, allow_symbol_change: true, calendar: false, support_host: "https://www.tradingview.com"});
   sc.onerror = () => { tvBox.innerHTML = '<p>Le graphique en direct ne charge pas. <a href="https://fr.tradingview.com/chart/" target="_blank" rel="noopener">Ouvrir TradingView</a></p>'; };
-  tvBox.append(sc);
+  tvBox.append(sc, garde);
 }
 for (const t of tabs) t.addEventListener("click", () => {
   for (const u of tabs) u.setAttribute("aria-pressed", u === t);
