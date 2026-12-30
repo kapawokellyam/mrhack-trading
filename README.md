@@ -28,7 +28,7 @@ En bas de `inscription-xm/index.html`, l'objet `C` regroupe :
 - le contact Telegram ;
 - `numeroWhatsApp` : ton numéro au format international sans le +, utilisé par le bouton « Envoyer sur WhatsApp ».
 
-Si tu changes de numéro, change-le aussi dans le lien `https://wa.me/…` du bouton. Le bloc du bonus disparaît tout seul après le 4 janvier 2027.
+Si tu changes de numéro, change-le aussi dans le lien `https://wa.me/…` du bouton. Le bloc du bonus reste affiché sans date de fin.
 
 ## Mise en ligne
 
