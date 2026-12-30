@@ -203,6 +203,18 @@ footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,
       <a class="btn main" href="inscription-xm/">Rejoindre la communauté</a>
       <a class="btn" href="https://t.me/FX_TRADING_ACADEMY100" target="_blank" rel="noopener">Canal Telegram gratuit</a>
     </div>
+    <div class="live" id="direct">
+      <div class="lvh">
+        <b><span class="dot" aria-hidden="true"></span>Prix en direct</b>
+        <div class="tabs" role="group" aria-label="Choisir le marché">
+          <button class="tab" type="button" data-s="OANDA:XAUUSD" aria-pressed="true">Or</button>
+          <button class="tab" type="button" data-s="OANDA:EURUSD" aria-pressed="false">EUR/USD</button>
+          <button class="tab" type="button" data-s="BINANCE:BTCUSDT" aria-pressed="false">Bitcoin</button>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" id="tv"><p>Chargement du graphique en direct…</p></div>
+      <p class="tvc"><a href="https://fr.tradingview.com/" rel="noopener nofollow" target="_blank">Graphique fourni par TradingView</a></p>
+    </div>
   </div>
 </section>
 
@@ -257,5 +269,25 @@ footer.blk::before{background:radial-gradient(1000px 460px at 50% 100%,rgba(217,
     </div>
   </div>
 </footer>
+
+<script>
+// Fenêtre de prix en direct (widget gratuit TradingView)
+const tvBox = document.getElementById("tv"), tabs = document.querySelectorAll(".tab");
+function direct(sym) {
+  tvBox.textContent = "";
+  const w = document.createElement("div"); w.className = "tradingview-widget-container__widget"; tvBox.append(w);
+  const sc = document.createElement("script");
+  sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+  sc.async = true;
+  sc.textContent = JSON.stringify({autosize: true, symbol: sym, interval: "15", timezone: "Africa/Lagos", theme: "dark", style: "1", locale: "fr", backgroundColor: "#0c0d10", gridColor: "rgba(255,255,255,0.06)", hide_side_toolbar: innerWidth < 900, allow_symbol_change: true, calendar: false, support_host: "https://www.tradingview.com"});
+  sc.onerror = () => { tvBox.innerHTML = '<p>Le graphique en direct ne charge pas. <a href="https://fr.tradingview.com/chart/" target="_blank" rel="noopener">Ouvrir TradingView</a></p>'; };
+  tvBox.append(sc);
+}
+for (const t of tabs) t.addEventListener("click", () => {
+  for (const u of tabs) u.setAttribute("aria-pressed", u === t);
+  direct(t.dataset.s);
+});
+direct("OANDA:XAUUSD");
+</script>
 </body>
 </html>
