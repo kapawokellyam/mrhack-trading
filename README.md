@@ -5,7 +5,7 @@ Site de la communauté Mr Hack | Trading. Pour l'instant, il a deux pages :
 - **l'accueil** (`/`) présente la communauté et mène vers chaque partie du site. Analyses, calendrier économique et formations seront ajoutés au fur et à mesure ;
 - **l'inscription XM** (`/inscription-xm/`) : ouvrir un compte XM, bonus de bienvenue, graphique de prix en direct (TradingView), leçon liquidité, sweep et FVG, étapes d'inscription, formulaire pour envoyer son ID de compte et FAQ.
 
-Adresse actuelle : https://kapawokellyam.github.io/mrhack-trading/ (GitHub Pages), en attendant le passage sur Cloudflare Pages.
+Adresse : https://mrhack-trading.pages.dev/ (Cloudflare Pages, mis à jour automatiquement à chaque modification poussée sur `main`). Les anciens liens `kapawokellyam.github.io/mrhack-trading/…` redirigent vers cette adresse.
 
 L'adresse du site est écrite dans les trois fichiers HTML (aperçus de partage, liens officiels, page 404). Quand le site change d'adresse, il suffit de la remplacer partout.
 
