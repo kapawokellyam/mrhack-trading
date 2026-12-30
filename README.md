@@ -36,3 +36,7 @@ Si tu changes de numéro, change-le aussi dans le lien `https://wa.me/…` du bo
 ## Mise en ligne
 
 Le site est fait de fichiers HTML, sans étape de construction. Chaque modification poussée sur `main` est mise en ligne automatiquement par l'hébergeur.
+
+## Trafic du site
+
+Les visites sont comptées par Cloudflare Web Analytics (gratuit, sans cookies) : le code est en bas de chaque page HTML, juste avant `</body>`. Une nouvelle page doit le reprendre. Pour voir le trafic : compte Cloudflare, Analytics & Logs, Web Analytics, puis mrhack-trading.pages.dev.
